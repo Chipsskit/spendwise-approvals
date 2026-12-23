@@ -2,7 +2,7 @@ import { useFormContext, useWatch } from 'react-hook-form'
 import { Button } from '@/components/ui/Button.tsx'
 import { Field, inputStyles } from '@/components/ui/Field.tsx'
 import { CATEGORY_LABELS } from '@/domain/labels.ts'
-import { CURRENCIES, formatMoney } from '@/domain/money.ts'
+import { CURRENCIES, formatMoneyInText } from '@/domain/money.ts'
 import { POLICY } from '@/domain/policy.ts'
 import { CATEGORIES } from '@/domain/schemas.ts'
 import type { ClaimPayload } from '@/domain/schemas.ts'
@@ -62,8 +62,9 @@ export function LineFields({ index, today, canRemove, onRemove }: LineFieldsProp
           variant="quiet"
           className="float-right px-2 underline underline-offset-2"
           onClick={onRemove}
+          aria-label={`Remove expense ${index + 1}`}
         >
-          Remove<span className="sr-only"> expense {index + 1}</span>
+          Remove
         </Button>
       )}
 
@@ -101,7 +102,7 @@ export function LineFields({ index, today, canRemove, onRemove }: LineFieldsProp
         {isMileage &&
           textField('distanceKm', 'Distance in km', {
             inputMode: 'numeric',
-            hint: `Paid at ${formatMoney(POLICY.mileageRatePerKmPaise)} per km.`,
+            hint: `Paid at ${formatMoneyInText(POLICY.mileageRatePerKmPaise)} per km.`,
             className: 'sm:col-span-3',
           })}
 

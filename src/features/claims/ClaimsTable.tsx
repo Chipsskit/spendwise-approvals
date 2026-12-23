@@ -93,7 +93,8 @@ const flip = (direction: ClaimFilters['direction']) => (direction === 'asc' ? 'd
 const SpacerRow = ({ height }: { height: number }) =>
   height > 0 && (
     <tr aria-hidden>
-      <td colSpan={6} style={{ height, padding: 0 }} />
+      {/* No colSpan: it would force six columns on phones, where only two are shown. */}
+      <td style={{ height, padding: 0 }} />
     </tr>
   )
 

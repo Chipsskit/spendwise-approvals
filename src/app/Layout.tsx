@@ -40,7 +40,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-sheet">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-1 px-4 sm:gap-2 sm:px-6">
-        <Link to="/" className="mr-2 flex items-center gap-2 text-xl font-bold md:mr-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2 text-xl font-bold sm:mr-2 md:mr-6">
           <img src="/favicon.svg" alt="" className="size-7" />
           <span className="max-sm:sr-only">SpendWise</span>
         </Link>
@@ -56,14 +56,12 @@ function Header() {
             </NavItem>
           )}
           <NavItem to="/claims">Claims</NavItem>
-          {!isReviewer && (
-            <NavItem to="/claims/new" className="md:hidden">
-              New claim
-            </NavItem>
-          )}
+          <NavItem to="/claims/new" className="md:hidden">
+            New claim
+          </NavItem>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
           <PersonSwitcher />
           {import.meta.env.VITE_API_MODE !== 'live' && <DemoControls />}
           <ThemeToggle />
@@ -91,7 +89,7 @@ function NavItem({
       end={to === '/claims'}
       className={({ isActive }) =>
         cx(
-          'flex items-center gap-1.5 px-3 font-medium -outline-offset-4 max-md:grow max-md:justify-center',
+          'flex items-center gap-1.5 px-3 font-medium whitespace-nowrap -outline-offset-4 max-md:grow max-md:justify-center max-md:px-1',
           isActive
             ? 'text-carbon-strong shadow-[inset_0_-3px_var(--carbon)] max-md:shadow-[inset_0_3px_var(--carbon)]'
             : 'text-ink-soft hover:text-ink',

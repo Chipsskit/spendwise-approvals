@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo } from 'react'
 import { useWatch } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
-import { formatMoney } from '@/domain/money.ts'
+import { formatMoney, formatMoneyInText } from '@/domain/money.ts'
 import { checkPolicy, getTotalPaise, needsFinanceApproval, POLICY } from '@/domain/policy.ts'
 import type { ClaimPayload, LineItem } from '@/domain/schemas.ts'
 import { useWorkspace } from '@/features/workspace/workspaceContext.ts'
@@ -78,8 +78,8 @@ export function ClaimPreview({ control, today }: ClaimPreviewProps) {
       <p className="text-sm">
         {goesToFinance ? 'Your manager, then finance.' : 'Your manager.'}{' '}
         <span className="text-ink-soft">
-          Finance also checks claims from {formatMoney(POLICY.financeApprovalFromPaise)} and any
-          with a problem.
+          Finance also checks claims from {formatMoneyInText(POLICY.financeApprovalFromPaise)} and
+          any with a problem.
         </span>
       </p>
     </aside>

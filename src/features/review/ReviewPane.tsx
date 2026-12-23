@@ -49,7 +49,7 @@ export function ReviewPane({ claim, areShortcutsOn, onDecided, onReady }: Review
       <ClaimSheet claim={claim} headingLevel="h2" headingRef={headingRef} />
 
       {permission.allowed ? (
-        <div className="sticky bottom-16 mt-px border-t border-rule-strong bg-sheet px-4 py-4 sm:px-7 md:bottom-0">
+        <div className="mt-px border-t border-rule-strong bg-sheet px-4 py-4 sm:px-7 md:sticky md:bottom-0">
           <BudgetImpactPanel claim={claim} />
           <div className="mt-4 flex flex-wrap gap-3">
             <Button variant="primary" onClick={approve}>

@@ -43,8 +43,9 @@ export function ReceiptInput({ control, index }: ReceiptInputProps) {
             variant="quiet"
             className="px-2 underline underline-offset-2"
             onClick={() => field.onChange(null)}
+            aria-label={`Remove ${field.value.name}`}
           >
-            Remove<span className="sr-only"> {field.value.name}</span>
+            Remove
           </Button>
         </div>
       ) : (

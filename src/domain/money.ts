@@ -67,6 +67,9 @@ export function formatMoney(amountMinor: number, currency: Currency = 'INR'): st
   return formatter.format(amountMinor / 10 ** DECIMALS[currency])
 }
 
+/** For sentences: ₹1,500 instead of ₹1,500.00, but still ₹1,500.50. */
+export const formatMoneyInText = (paise: number): string => formatMoney(paise).replace(/\.00$/, '')
+
 const LAKH = 100_000
 const CRORE = 10_000_000
 

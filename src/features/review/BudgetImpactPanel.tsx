@@ -3,9 +3,7 @@ import { Skeleton } from '@/components/ui/feedback.tsx'
 import { formatMoney } from '@/domain/money.ts'
 import type { Claim } from '@/domain/schemas.ts'
 import { useWorkspace } from '@/features/workspace/workspaceContext.ts'
-import { getBudgetImpact } from './budgetImpact.ts'
-
-const percent = (share: number): string => `${Math.round(share * 100)}%`
+import { formatShare, getBudgetImpact } from './budgetImpact.ts'
 
 export function BudgetImpactPanel({ claim }: { claim: Claim }) {
   const { getCostCentreName } = useWorkspace()
@@ -23,8 +21,8 @@ export function BudgetImpactPanel({ claim }: { claim: Claim }) {
   return (
     <section aria-label="Budget impact">
       <p>
-        Approving takes {name} from <strong>{percent(impact.before)}</strong> to{' '}
-        <strong>{percent(impact.after)}</strong> of this quarter’s budget.
+        Approving takes {name} from <strong>{formatShare(impact.before)}</strong> to{' '}
+        <strong>{formatShare(impact.after)}</strong> of this quarter’s budget.
       </p>
       <div aria-hidden className="relative mt-2 flex h-3 gap-0.5 bg-rule">
         <div className="bg-chart-approved" style={{ width: percentWidth(impact.before / scale) }} />

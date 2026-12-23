@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { api } from '@/api/api.ts'
 import { Button } from '@/components/ui/Button.tsx'
-import { cx } from '@/components/ui/cx.ts'
 import { Dialog } from '@/components/ui/Dialog.tsx'
 import { getScenario, resetDemoData, SCENARIOS, setScenario } from '@/mocks/scenario.ts'
 import type { Scenario } from '@/mocks/scenario.ts'
@@ -40,12 +39,9 @@ export function DemoControls() {
   return (
     <>
       <Button
-        variant="quiet"
+        variant={scenario === 'normal' ? 'quiet' : 'highlight'}
         onClick={() => setIsOpen(true)}
-        className={cx(
-          'px-2 sm:px-3',
-          scenario !== 'normal' && 'bg-canary text-canary-ink hover:bg-canary',
-        )}
+        className="px-2 sm:px-3"
       >
         {scenario === 'normal' ? 'Break it' : DESCRIPTIONS[scenario].title}
       </Button>

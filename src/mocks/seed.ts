@@ -129,9 +129,10 @@ function titleFor(lines: LineItem[], city: string, random: Random): string {
   return random.pick(['Office purchases', 'Event costs', 'Books and courses'])
 }
 
-/** Recent claims are mostly still open. Older ones have been decided. */
+/** Recent claims are mostly still open. Older ones have been decided. Nobody decides within two days. */
 function randomStatus(random: Random, ageDays: number, needsFinance: boolean): ClaimStatus {
   const roll = random.int(1, 100)
+  if (ageDays < 2) return 'pending_manager'
   if (ageDays <= 24) {
     if (needsFinance && roll <= 55) return 'pending_finance'
     if (roll <= 26) return 'pending_manager'

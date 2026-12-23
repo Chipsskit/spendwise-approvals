@@ -70,50 +70,26 @@ const otherManagers: User[] = [
   { id: 'u-harish', name: 'Harish Nair', role: 'manager', costCentreId: 'finance' },
 ]
 
-const EMPLOYEE_NAMES = [
-  'Aarav Kulkarni',
-  'Aisha Khan',
-  'Amit Saxena',
-  'Bhavna Shetty',
-  'Chirag Patel',
-  'Deepa Krishnan',
-  'Elena Fernandes',
-  'Gaurav Joshi',
-  'Harini Subramanian',
-  'Imran Sheikh',
-  'Ishita Bose',
-  'Jaspreet Gill',
-  'Karthik Reddy',
-  'Kavya Hegde',
-  'Lakshmi Pillai',
-  'Manish Tiwari',
-  'Nandini Ghosh',
-  'Neha Agarwal',
-  'Omkar Desai',
-  'Pooja Bhatt',
-  'Pranav Murthy',
-  'Rahul Chatterjee',
-  'Riya Thomas',
-  'Rohan Malhotra',
-  'Sameer Ali',
-  'Sanjana Prasad',
-  'Shreya Banerjee',
-  'Siddharth Rane',
-  'Tanvi Mehta',
-  'Tenzin Dorjee',
-  'Usha Narayan',
-  'Varun Chopra',
-  'Vidya Ramesh',
-  'Yash Gokhale',
-  'Zoya Merchant',
-  'Arjun Sethi',
-]
+const FIRST_NAMES =
+  'Aarav Aisha Amit Bhavna Chirag Deepa Elena Gaurav Harini Imran Ishita Jaspreet Karthik Kavya Lakshmi Manish Nandini Neha Omkar Pooja Pranav Rahul Riya Rohan Sameer Sanjana Shreya Siddharth Tanvi Tenzin Usha Varun Vidya Yash Zoya Arjun'.split(
+    ' ',
+  )
+const LAST_NAMES =
+  'Kulkarni Khan Saxena Shetty Patel Krishnan Fernandes Joshi Subramanian Sheikh Bose Gill Reddy Hegde Pillai Tiwari Ghosh Agarwal Desai Bhatt Murthy Thomas Malhotra Prasad Banerjee'.split(
+    ' ',
+  )
 
-const employees: User[] = EMPLOYEE_NAMES.map((name, index) => ({
-  id: `u-${index + 1}`,
-  name,
-  role: 'employee',
-  costCentreId: leafCostCentreIds[index % leafCostCentreIds.length] ?? 'eng-tools',
-}))
+// 144 people. The step of 7 pairs the two lists differently on each pass, so no full name repeats.
+const employees: User[] = Array.from({ length: FIRST_NAMES.length * 4 }, (_, index) => {
+  const pass = Math.floor(index / FIRST_NAMES.length)
+  const first = FIRST_NAMES[index % FIRST_NAMES.length]
+  const last = LAST_NAMES[(index + pass * 7) % LAST_NAMES.length]
+  return {
+    id: `u-${index + 1}`,
+    name: `${first} ${last}`,
+    role: 'employee',
+    costCentreId: leafCostCentreIds[index % leafCostCentreIds.length] ?? 'eng-tools',
+  }
+})
 
 export const users: User[] = [...personas, ...otherManagers, ...employees]

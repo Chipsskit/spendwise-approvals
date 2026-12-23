@@ -1,5 +1,5 @@
 import { daysBetween, formatDate } from './dates.ts'
-import { formatMoney, rupees } from './money.ts'
+import { formatMoneyInText, rupees } from './money.ts'
 import type { Finding, LineItem } from './schemas.ts'
 
 /**
@@ -43,7 +43,7 @@ const missingReceipt: PolicyRule = ({ lines }) =>
       ruleId: 'missing-receipt',
       severity: 'violation',
       lineId: line.id,
-      message: `No receipt. One is needed from ${formatMoney(POLICY.receiptRequiredFromPaise)}.`,
+      message: `No receipt. One is needed from ${formatMoneyInText(POLICY.receiptRequiredFromPaise)}.`,
     }))
 
 const mealOverCap: PolicyRule = ({ lines }) =>
@@ -56,7 +56,7 @@ const mealOverCap: PolicyRule = ({ lines }) =>
         ruleId: 'meal-over-cap',
         severity: 'warning',
         lineId: line.id,
-        message: `${formatMoney(perPerson)} per person. The limit is ${formatMoney(POLICY.mealCapPerPersonPaise)}.`,
+        message: `${formatMoneyInText(perPerson)} per person. The limit is ${formatMoneyInText(POLICY.mealCapPerPersonPaise)}.`,
       },
     ]
   })
@@ -71,7 +71,7 @@ const lodgingOverCap: PolicyRule = ({ lines }) =>
         ruleId: 'lodging-over-cap',
         severity: 'warning',
         lineId: line.id,
-        message: `${formatMoney(perNight)} per night. The limit is ${formatMoney(POLICY.lodgingCapPerNightPaise)}.`,
+        message: `${formatMoneyInText(perNight)} per night. The limit is ${formatMoneyInText(POLICY.lodgingCapPerNightPaise)}.`,
       },
     ]
   })

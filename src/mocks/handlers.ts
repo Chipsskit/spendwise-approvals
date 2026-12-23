@@ -81,7 +81,9 @@ export function createHandlers({
       const scenario = getScenario()
       await delay(scenario === 'slow' ? 2_500 : latencyMs)
       try {
-        if (scenario === (request.method === 'GET' ? 'read_errors' : 'write_errors')) {
+        // The directory always loads: without it there is no header, and no way to switch this off again.
+        const canFail = !request.url.endsWith('/api/reference')
+        if (canFail && scenario === (request.method === 'GET' ? 'read_errors' : 'write_errors')) {
           throw new RequestProblem({
             code: 'SERVER_ERROR',
             message: 'The server could not finish that. Nothing was changed.',

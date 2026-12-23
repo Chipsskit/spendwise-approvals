@@ -22,3 +22,9 @@ export function getBudgetImpact(
     remainingPaise: budgetPaise - afterPaise,
   }
 }
+
+/** "94%". Close to the limit it adds a decimal, because "100%" would hide which side of it we are on. */
+export function formatShare(share: number): string {
+  const isNearLimit = share !== 1 && Math.abs(share - 1) < 0.01
+  return `${(share * 100).toFixed(isNearLimit ? 1 : 0)}%`
+}
