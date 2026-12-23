@@ -23,10 +23,3 @@ export async function startMockApi(): Promise<void> {
     }
   }
 }
-
-/** Throws away every change this visitor made and starts again from the seeded data. */
-export function resetDemoData(): void {
-  localStorage.removeItem('spendwise.changes')
-  localStorage.removeItem('spendwise.scenario')
-  window.location.assign('/')
-}

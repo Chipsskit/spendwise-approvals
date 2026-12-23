@@ -152,19 +152,32 @@ export const api = createApi({
 
       /**
        * Optimistic update. The claim leaves the queue at once, so a reviewer can keep going without
-       * waiting. If the server says no, `undo` puts it back exactly where it was.
+       * waiting. If the server says no, the claim goes back in.
+       *
+       * RTK Query offers `patch.undo()` for this, but it restores list positions, not items. With two
+       * decisions in flight, undoing the first would also bring back the second. So the claim is put back
+       * by id instead.
        */
-      async onQueryStarted({ claimId }, { dispatch, queryFulfilled }) {
-        const patch = dispatch(
-          api.util.updateQueryData('getReviewQueue', undefined, (queue) =>
-            queue.filter((claim) => claim.id !== claimId),
+      async onQueryStarted({ claimId }, { dispatch, getState, queryFulfilled }) {
+        const { data: queue } = api.endpoints.getReviewQueue.select()(getState())
+        const removed = queue?.find((claim) => claim.id === claimId)
+        dispatch(
+          api.util.updateQueryData('getReviewQueue', undefined, (draft) =>
+            draft.filter((claim) => claim.id !== claimId),
           ),
         )
         try {
           const { data: updated } = await queryFulfilled
-          dispatch(api.util.upsertQueryData('getClaim', claimId, updated))
+          void dispatch(api.util.upsertQueryData('getClaim', claimId, updated))
         } catch {
-          patch.undo()
+          if (!removed) return
+          dispatch(
+            api.util.updateQueryData('getReviewQueue', undefined, (draft) => {
+              if (draft.some((claim) => claim.id === claimId)) return
+              draft.push(removed)
+              draft.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
+            }),
+          )
         }
       },
 
@@ -187,4 +200,5 @@ export const {
   useCreateClaimMutation,
   useResubmitClaimMutation,
   useDecideClaimMutation,
+  usePrefetch,
 } = api

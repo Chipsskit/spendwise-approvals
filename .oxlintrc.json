@@ -10,6 +10,9 @@
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "import/no-cycle": "error",
+    "react/incompatible-library": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/label-has-associated-control": ["error", { "depth": 4 }],
     "import/no-unassigned-import": "off",
     "no-console": ["error", { "allow": ["error", "warn"] }]
   },

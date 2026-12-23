@@ -5,13 +5,21 @@
 export const SCENARIOS = ['normal', 'slow', 'conflict', 'write_errors', 'read_errors'] as const
 export type Scenario = (typeof SCENARIOS)[number]
 
-const STORAGE_KEY = 'spendwise.scenario'
+const SCENARIO_KEY = 'spendwise.scenario'
+export const CHANGES_KEY = 'spendwise.changes'
 
 export function getScenario(): Scenario {
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const saved = localStorage.getItem(SCENARIO_KEY)
   return SCENARIOS.find((scenario) => scenario === saved) ?? 'normal'
 }
 
 export function setScenario(scenario: Scenario): void {
-  localStorage.setItem(STORAGE_KEY, scenario)
+  localStorage.setItem(SCENARIO_KEY, scenario)
+}
+
+/** Throws away every change this visitor made and starts again from the seeded data. */
+export function resetDemoData(): void {
+  localStorage.removeItem(CHANGES_KEY)
+  localStorage.removeItem(SCENARIO_KEY)
+  window.location.assign('/')
 }

@@ -21,11 +21,11 @@ import type {
 import { buildTree, expandSelection, getLeafIdsUnder } from '@/domain/tree.ts'
 import { getNextStatus, isPending } from '@/domain/workflow.ts'
 import { costCentres, exchangeRates, users } from './organisation.ts'
+import { CHANGES_KEY } from './scenario.ts'
 import { createSeedClaims } from './seed.ts'
 
 /** The demo "database": seeded claims in memory, with changes saved to localStorage so a refresh keeps them. */
 
-const STORAGE_KEY = 'spendwise.changes'
 const tree = buildTree(costCentres)
 
 export type ChangeStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -66,7 +66,7 @@ export function createDb({ clock = () => new Date(), count, store }: DbOptions =
   function load(): void {
     claims = new Map(createSeedClaims({ now: clock(), count }).map((claim) => [claim.id, claim]))
     changedIds = new Set()
-    const saved = claimSchema.array().safeParse(readJson(store?.getItem(STORAGE_KEY)))
+    const saved = claimSchema.array().safeParse(readJson(store?.getItem(CHANGES_KEY)))
     if (!saved.success) return
     for (const claim of saved.data) {
       claims.set(claim.id, claim)
@@ -78,7 +78,7 @@ export function createDb({ clock = () => new Date(), count, store }: DbOptions =
   function save(claim: Claim): Claim {
     claims.set(claim.id, claim)
     changedIds.add(claim.id)
-    store?.setItem(STORAGE_KEY, JSON.stringify([...changedIds].map((id) => claims.get(id))))
+    store?.setItem(CHANGES_KEY, JSON.stringify([...changedIds].map((id) => claims.get(id))))
     return claim
   }
 
@@ -108,7 +108,7 @@ export function createDb({ clock = () => new Date(), count, store }: DbOptions =
     const matches = visibleTo(user).filter(
       (claim) =>
         (query.statuses.length === 0 || query.statuses.includes(claim.status)) &&
-        (query.costCentreIds.length === 0 || query.costCentreIds.includes(claim.costCentreId)) &&
+        (costCentreIds.size === 0 || costCentreIds.has(claim.costCentreId)) &&
         (!query.flaggedOnly || claim.findings.length > 0) &&
         (!query.month || toIsoDate(new Date(claim.submittedAt)).startsWith(query.month)) &&
         (text === '' ||
@@ -286,7 +286,7 @@ export function createDb({ clock = () => new Date(), count, store }: DbOptions =
     act,
     today,
     reset: () => {
-      store?.removeItem(STORAGE_KEY)
+      store?.removeItem(CHANGES_KEY)
       load()
     },
   }
