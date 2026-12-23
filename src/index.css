@@ -28,7 +28,7 @@
   --green-ink: #14613a;
   --blue-soft: #e3e7fb;
   --chart-approved: #3448b8;
-  --chart-pending: #d99100;
+  --chart-pending: #bd7d00;
 }
 
 :root[data-theme='dark'] {
@@ -51,7 +51,7 @@
   --green-ink: #8fe0b3;
   --blue-soft: #2a3266;
   --chart-approved: #7f8ff5;
-  --chart-pending: #cf9210;
+  --chart-pending: #c4870c;
 }
 
 @theme inline {
