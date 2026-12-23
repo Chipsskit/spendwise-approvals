@@ -127,7 +127,7 @@ A pair missing from the table is an illegal move. `checkPermission` adds who is 
 
 **Search without a request per letter.** The box shows each letter at once from its own state. `useDebouncedValue` waits for a 250 ms pause and then updates the URL.
 
-**Virtualisation.** Drawing 5,005 rows creates 65,979 page elements. The table draws the rows near the screen plus a few either side, about 300 elements in all. Two empty rows above and below take up the height of everything else, so the scrollbar is right.
+**Virtualisation.** Drawing 5,005 rows creates 65,985 page elements. The table draws the rows near the screen plus a few either side, about 300 elements in all. Two empty rows above and below take up the height of everything else, so the scrollbar is right.
 
 It stays a real `<table>` with `aria-rowcount` and `aria-rowindex`, so a screen reader still says "row 340 of 5,006".
 

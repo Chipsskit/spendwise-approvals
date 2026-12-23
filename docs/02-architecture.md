@@ -176,4 +176,4 @@ In the demo, the caller is identified by a plain header. A real API would use a 
 - The browser's own "find in page" cannot see rows that are not drawn. The search box is the replacement.
 - Exchange rates are fixed samples.
 - Tested in Chromium only. Safari and Firefox have not been tested.
-- The demo API adds about 160 kB (compressed) to the first load. A build with `VITE_API_MODE=live` leaves it out.
+- The demo API adds 164 kB (compressed) to the first load. A build with `VITE_API_MODE=live` leaves it out.

@@ -39,22 +39,22 @@ Automated rules find only some problems. Focus movement, the dialog's focus trap
 
 |                                                 | As built        | Every row drawn |
 | ----------------------------------------------- | --------------- | --------------- |
-| Elements on the page                            | 305             | 65,979          |
-| Click "Amount" until the sorted list is painted | 263 ms          | 1,625 ms        |
-| Longest single block of the main thread         | None over 50 ms | 980 ms          |
+| Elements on the page                            | 298             | 65,985          |
+| Click "Amount" until the sorted list is painted | 265 ms          | 1,616 ms        |
+| Longest single block of the main thread         | None over 50 ms | 973 ms          |
 
 Both times include 180 ms of simulated network delay.
 
 **Lighthouse, `/claims`, three runs each.**
 
-|                           | Performance | Accessibility | Best practices | Largest paint | Blocking time |
-| ------------------------- | ----------- | ------------- | -------------- | ------------- | ------------- |
-| Desktop                   | 99, 99, 99  | 100           | 96             | 0.9 s         | 20 to 40 ms   |
-| Simulated mid-range phone | 77, 80, 80  | 100           | 96             | 3.8 to 3.9 s  | 300 to 380 ms |
+|                           | Performance   | Accessibility | Best practices | Largest paint | Blocking time |
+| ------------------------- | ------------- | ------------- | -------------- | ------------- | ------------- |
+| Desktop                   | 100, 100, 100 | 100           | 100            | 0.3 s         | 10 ms         |
+| Simulated mid-range phone | 93, 88, 94    | 100           | 100            | 1.0 to 2.1 s  | 290 to 390 ms |
 
-These runs were made before the security-policy fix and `robots.txt`, both of which Lighthouse had pointed out.
+An earlier build scored 77 to 80 on the phone. Part of the rise is not a real speed-up: the largest thing on the page is now the demo notice, which appears before the table does. The time the main thread is blocked did not change.
 
-**Why the phone score is lower.** The first visit downloads the app (about 187 kB compressed) and the demo API (about 160 kB), and builds a year of claims in the browser. With a real server, the second and third parts disappear.
+**Where the phone's time goes.** The first visit downloads the app (188 kB compressed) and the demo API (164 kB), and builds a year of claims in the browser. With a real server, the second and third parts disappear.
 
 ## Known limits
 

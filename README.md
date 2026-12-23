@@ -39,14 +39,14 @@ It also works on phones, in a dark theme, and with a keyboard or screen reader.
 
 Measured on 23 December 2026 against the production build, on a 2-core Linux container. [How they were measured](docs/06-quality-report.md).
 
-|                                    | Result                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------- |
-| Unit and component tests           | 173 passing, 95.6% statement coverage                                       |
-| Playwright tests                   | 50 passing, on desktop and phone sizes in Chromium                          |
-| WCAG 2.2 AA (axe, automated rules) | 0 violations on 5 screens, light and dark, desktop and phone                |
-| Lighthouse, claims page            | Accessibility 100. Performance 99 on desktop, 77 to 80 on a simulated phone |
-| Page elements with 5,005 claims    | 305, against 65,979 with every row drawn                                    |
-| Re-sorting 5,005 claims            | 263 ms, against 1,625 ms (both include 180 ms of simulated network time)    |
+|                                    | Result                                                                       |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Unit and component tests           | 173 passing, 95.6% statement coverage                                        |
+| Playwright tests                   | 50 passing, on desktop and phone sizes in Chromium                           |
+| WCAG 2.2 AA (axe, automated rules) | 0 violations on 5 screens, light and dark, desktop and phone                 |
+| Lighthouse, claims page            | Accessibility 100. Performance 100 on desktop, 88 to 94 on a simulated phone |
+| Page elements with 5,005 claims    | 298, against 65,985 with every row drawn                                     |
+| Re-sorting 5,005 claims            | 265 ms, against 1,616 ms (both include 180 ms of simulated network time)     |
 
 ## Stack
 
