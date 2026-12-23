@@ -3,12 +3,13 @@ import type { UseFormReturn } from 'react-hook-form'
 import type { ClaimPayload } from '@/domain/schemas.ts'
 import { claimDraftSchema } from './claimFormSchema.ts'
 import type { ClaimFormValues } from './claimFormSchema.ts'
+import { storage } from '@/storage.ts'
 
 const SAVE_DELAY_MS = 500
 
 export function readDraft(key: string): ClaimFormValues | null {
   try {
-    const parsed = claimDraftSchema.safeParse(JSON.parse(localStorage.getItem(key) ?? 'null'))
+    const parsed = claimDraftSchema.safeParse(JSON.parse(storage.getItem(key) ?? 'null'))
     return parsed.success ? parsed.data : null
   } catch {
     return null // Not JSON. An unreadable draft must never stop the form from opening.
@@ -31,7 +32,7 @@ export function useDraftAutosave(
         clearTimeout(timer)
         if (!isDirty) return
         timer = setTimeout(() => {
-          localStorage.setItem(key, JSON.stringify(values))
+          storage.setItem(key, JSON.stringify(values))
           setSavedAt(new Date())
         }, SAVE_DELAY_MS)
       },
@@ -42,5 +43,5 @@ export function useDraftAutosave(
     }
   }, [form, key])
 
-  return { savedAt, discardDraft: () => localStorage.removeItem(key) }
+  return { savedAt, discardDraft: () => storage.removeItem(key) }
 }

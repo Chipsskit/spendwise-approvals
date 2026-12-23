@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { storage } from '@/storage.ts'
 
 /** Who the visitor is acting as. Every request needs it, so it lives in the store beside the API cache. */
 
@@ -13,7 +14,7 @@ interface SessionState {
 export const sessionSlice = createSlice({
   name: 'session',
   initialState: (): SessionState => ({
-    userId: localStorage.getItem(STORAGE_KEY) ?? DEFAULT_USER_ID,
+    userId: storage.getItem(STORAGE_KEY) ?? DEFAULT_USER_ID,
   }),
   reducers: {
     userSwitched(state, action: PayloadAction<string>) {
@@ -26,4 +27,4 @@ export const sessionSlice = createSlice({
 export const { userSwitched } = sessionSlice.actions
 export const { selectUserId } = sessionSlice.selectors
 
-export const saveUserId = (userId: string): void => localStorage.setItem(STORAGE_KEY, userId)
+export const saveUserId = (userId: string): void => storage.setItem(STORAGE_KEY, userId)

@@ -1,14 +1,15 @@
 import { useState } from 'react'
+import { storage } from '@/storage.ts'
 
 const STORAGE_KEY = 'spendwise.notice'
 
 /** Tells a first-time visitor what they are looking at and what is worth trying. Shown until dismissed. */
 export function DemoNotice() {
-  const [isOpen, setIsOpen] = useState(() => localStorage.getItem(STORAGE_KEY) !== 'closed')
+  const [isOpen, setIsOpen] = useState(() => storage.getItem(STORAGE_KEY) !== 'closed')
   if (!isOpen) return null
 
   function close() {
-    localStorage.setItem(STORAGE_KEY, 'closed')
+    storage.setItem(STORAGE_KEY, 'closed')
     setIsOpen(false)
   }
 

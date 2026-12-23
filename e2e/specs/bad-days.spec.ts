@@ -59,6 +59,22 @@ test('works in browsers without service workers, such as in-app browsers on iPho
   await expect(claims.total).toBeVisible()
 })
 
+test('works when the browser blocks storage', async ({ page, openAs, review }) => {
+  await openAs('Vikram', '/review')
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true, // as it is in real browsers
+      get: () => {
+        throw new DOMException('Blocked', 'SecurityError')
+      },
+    })
+  })
+  await page.goto('/review')
+  await review.open('Team lunch after the release')
+  await review.approveButton.click()
+  await expect(page.getByText(/^CLM-\d+ approved$/)).toBeVisible()
+})
+
 test('a normal visit leaves no errors in the console', async ({
   page,
   openAs,

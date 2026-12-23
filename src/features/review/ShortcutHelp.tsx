@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button.tsx'
 import { Dialog } from '@/components/ui/Dialog.tsx'
+import { storage } from '@/storage.ts'
 
 const STORAGE_KEY = 'spendwise.shortcuts'
 
 // oxlint-disable-next-line react/only-export-components
 export function useShortcutSetting() {
-  const [isOn, setIsOn] = useState(() => localStorage.getItem(STORAGE_KEY) !== 'off')
+  const [isOn, setIsOn] = useState(() => storage.getItem(STORAGE_KEY) !== 'off')
   function update(next: boolean) {
-    localStorage.setItem(STORAGE_KEY, next ? 'on' : 'off')
+    storage.setItem(STORAGE_KEY, next ? 'on' : 'off')
     setIsOn(next)
   }
   return [isOn, update] as const

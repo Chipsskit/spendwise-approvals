@@ -11,8 +11,8 @@ Date: 23 December 2026. Everything here was run, not estimated. Machine: 2-core 
 | TypeScript errors?                          | 0                                | `tsc -b`, strict mode                                                             |
 | Lint errors or warnings?                    | 0                                | `oxlint --max-warnings 0`                                                         |
 | Known vulnerable packages?                  | 0                                | `npm audit`                                                                       |
-| Unit and screen tests                       | 176 of 176 pass                  | `npm test`                                                                        |
-| Playwright tests                            | 50 pass, 2 skipped               | `npm run test:e2e`. The skipped two are keyboard tests that only apply to desktop |
+| Unit and screen tests                       | 179 of 179 pass                  | `npm test`                                                                        |
+| Playwright tests                            | 51 pass, 2 skipped               | `npm run test:e2e`. The skipped two are keyboard tests that only apply to desktop |
 | Console errors on a normal visit?           | None                             | Playwright visits every main page and fails on any error                          |
 | Security policy violations?                 | None                             | The same test listens for them                                                    |
 | Phone and desktop layouts                   | No sideways scrolling on 6 pages | Playwright at Pixel 7 size, and screenshots                                       |
@@ -25,7 +25,7 @@ Date: 23 December 2026. Everything here was run, not estimated. Machine: 2-core 
 
 | Statements | Branches | Functions | Lines |
 | ---------- | -------- | --------- | ----- |
-| 95.6%      | 88.8%    | 94.0%     | 96.7% |
+| 95.7%      | 88.8%    | 94.1%     | 96.8% |
 
 ## Accessibility
 

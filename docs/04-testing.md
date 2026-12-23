@@ -9,7 +9,7 @@ Each kind of test answers a different question. Most of the tests are in the fir
 | **Rules**           | Is this calculation right, at its limits?                                       | Vitest                             | 103   |
 | **Screens and API** | Does the app do the right thing for a user, including when the server does not? | Vitest, React Testing Library, MSW | 70    |
 | **Journeys**        | Can a person finish the job in a real browser?                                  | Playwright, Gherkin                | 9     |
-| **Qualities**       | Is it accessible, resilient, and usable on a phone?                             | Playwright, axe                    | 41    |
+| **Qualities**       | Is it accessible, resilient, and usable on a phone?                             | Playwright, axe                    | 42    |
 
 ### Principles
 
@@ -71,19 +71,19 @@ Technical checks are plain Playwright specs and not Gherkin. "No WCAG violations
 
 ## Scenarios covered
 
-| Area          | Covered                                                                                                           |
-| ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Approving     | Ordinary claim, claim that needs finance, keyboard only, reject with a reason                                     |
-| Failing       | Refused approval, conflict, two overlapping decisions, slow network, page that will not load and then does        |
-| Form          | Every empty field, each expense type, live warnings, server-side field error, drafts, correcting a returned claim |
-| List          | Filters in the URL, shared link, sorting, first and last of 5,005 rows, going back to the same place              |
-| Access        | Hidden claims, wrong role, own claim, switching person                                                            |
-| Accessibility | axe on 5 screens in 2 themes and 2 sizes, open dialogs and menus, form errors, focus trap, skip link              |
-| Environment   | No service workers, no console errors, nothing blocked by the security policy, no sideways scrolling on a phone   |
+| Area          | Covered                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Approving     | Ordinary claim, claim that needs finance, keyboard only, reject with a reason                                               |
+| Failing       | Refused approval, conflict, two overlapping decisions, slow network, page that will not load and then does                  |
+| Form          | Every empty field, each expense type, live warnings, server-side field error, drafts, correcting a returned claim           |
+| List          | Filters in the URL, shared link, sorting, first and last of 5,005 rows, going back to the same place                        |
+| Access        | Hidden claims, wrong role, own claim, switching person                                                                      |
+| Accessibility | axe on 5 screens in 2 themes and 2 sizes, open dialogs and menus, form errors, focus trap, skip link                        |
+| Environment   | No service workers, no storage, no console errors, nothing blocked by the security policy, no sideways scrolling on a phone |
 
 ## Coverage
 
-95.6% of statements, 88.8% of branches (23 December 2026). Run `npm run test:coverage` for a new report in `coverage/index.html`.
+95.7% of statements, 88.8% of branches (23 December 2026). Run `npm run test:coverage` for a new report in `coverage/index.html`.
 
 Coverage shows what was never run. It does not show that a result was checked. The lowest file is `MonthlyChart.tsx`: the test environment has no layout engine, so Recharts draws nothing there. A Playwright test clicks the real chart instead.
 

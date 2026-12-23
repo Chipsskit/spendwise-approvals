@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button.tsx'
+import { storage } from '@/storage.ts'
 
 type Theme = 'light' | 'dark'
 
@@ -12,7 +13,7 @@ export function ThemeToggle() {
 
   function toggle() {
     document.documentElement.dataset.theme = other
-    localStorage.setItem('spendwise.theme', other)
+    storage.setItem('spendwise.theme', other)
     setTheme(other)
   }
 

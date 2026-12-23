@@ -31,6 +31,7 @@ src/
   components/ui Shared building blocks: Button, Field, Dialog, TreeSelect, Toaster...
   hooks/        Small shared hooks
   mocks/        The demo API: seeded data, request handlers, failure scenarios
+  storage.ts    localStorage that cannot crash the app
   test/         Test set-up, data builders, renderApp()
 e2e/            Playwright: features, steps, page objects, specs
 ```

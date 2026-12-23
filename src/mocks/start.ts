@@ -3,6 +3,7 @@ import { setupWorker } from 'msw/browser'
 import { createDb } from './db.ts'
 import { createHandlers } from './handlers.ts'
 import { getScenario } from './scenario.ts'
+import { storage } from '@/storage.ts'
 
 /**
  * Starts the demo API in the browser. Normally a service worker answers the requests, so they show up in
@@ -10,7 +11,7 @@ import { getScenario } from './scenario.ts'
  * windows in Firefox), and a visitor may well open a link there. Those get the same handlers through `fetch`.
  */
 export async function startMockApi(): Promise<void> {
-  const db = createDb({ store: localStorage })
+  const db = createDb({ store: storage })
   const handlers = createHandlers({ db, getScenario, latencyMs: 180 })
 
   try {
