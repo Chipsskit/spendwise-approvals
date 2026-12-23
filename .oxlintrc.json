@@ -18,6 +18,10 @@
   },
   "overrides": [
     {
+      "files": ["e2e/**/*.ts"],
+      "rules": { "react/rules-of-hooks": "off", "vitest/no-conditional-tests": "off" }
+    },
+    {
       "files": ["src/domain/**/*.ts"],
       "rules": {
         "no-restricted-imports": [

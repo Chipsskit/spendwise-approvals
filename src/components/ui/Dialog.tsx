@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 interface DialogProps {
@@ -15,10 +15,11 @@ export function Dialog({ title, onClose, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
-  useEffect(() => {
+  // A layout effect, because its cleanup runs before React removes the element. With useEffect the dialog
+  // is already gone by then, close() does nothing, and focus falls back to the top of the page.
+  useLayoutEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
-    // Closing in the cleanup is what makes the browser hand focus back.
     return () => dialog?.close()
   }, [])
 
