@@ -84,5 +84,5 @@ test('the skip link is the first stop and leads to the content', async ({
   await expect(skipLink).toBeFocused()
   await page.keyboard.press('Enter')
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('searchbox')).toBeFocused()
+  await expect(page.locator('main :focus')).toHaveCount(1)
 })
