@@ -1,0 +1,8 @@
+dist
+coverage
+playwright-report
+test-results
+.features-gen
+public/mockServiceWorker.js
+package-lock.json
+private
