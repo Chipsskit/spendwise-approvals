@@ -12,7 +12,7 @@ Date: 23 December 2026. Everything here was run, not estimated. Machine: 2-core 
 | Lint errors or warnings?                    | 0                                | `oxlint --max-warnings 0`                                                         |
 | Known vulnerable packages?                  | 0                                | `npm audit`                                                                       |
 | Unit and screen tests                       | 179 of 179 pass                  | `npm test`                                                                        |
-| Playwright tests                            | 51 pass, 2 skipped               | `npm run test:e2e`. The skipped two are keyboard tests that only apply to desktop |
+| Playwright tests                            | 56 pass, 2 skipped               | `npm run test:e2e`. The skipped two are keyboard tests that only apply to desktop |
 | Console errors on a normal visit?           | None                             | Playwright visits every main page and fails on any error                          |
 | Security policy violations?                 | None                             | The same test listens for them                                                    |
 | Phone and desktop layouts                   | No sideways scrolling on 6 pages | Playwright at Pixel 7 size, and screenshots                                       |
@@ -59,6 +59,5 @@ An earlier build scored 77 to 80 on the phone. Part of the rise is not a real sp
 ## Known limits
 
 - Tested in Chromium only. Safari, Firefox and real phones have not been tested.
-- The GitHub Actions workflow has not run yet. Its commands were run by hand.
 - Performance was measured on one machine. Compare the two columns, not the exact numbers.
 - There is no real server, sign-in or file upload. See [Known limits](02-architecture.md#known-limits).

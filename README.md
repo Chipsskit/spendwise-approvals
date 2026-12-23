@@ -2,7 +2,7 @@
 
 An approvals console for a company's expense claims. Employees submit claims, managers review them against the expense policy and the team budget, and finance gives large or problem claims a second look.
 
-**Live demo:** _link goes here after deployment_
+**Live demo:** https://spendwise-approvals.vercel.app
 
 ![Reviewing a claim: the queue on the left, the claim with its policy problems on the right, and the budget impact above the buttons](docs/screenshots/review.png)
 
@@ -42,7 +42,7 @@ Measured on 23 December 2026 against the production build, on a 2-core Linux con
 |                                    | Result                                                                       |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | Unit and component tests           | 179 passing, 95.7% statement coverage                                        |
-| Playwright tests                   | 51 passing, on desktop and phone sizes in Chromium                           |
+| Playwright tests                   | 56 passing, on desktop and phone sizes in Chromium                           |
 | WCAG 2.2 AA (axe, automated rules) | 0 violations on 5 screens, light and dark, desktop and phone                 |
 | Lighthouse, claims page            | Accessibility 100. Performance 100 on desktop, 88 to 94 on a simulated phone |
 | Page elements with 5,005 claims    | 298, against 65,985 with every row drawn                                     |
