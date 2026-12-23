@@ -56,6 +56,6 @@
   },
   "description": "Expense claims and budget approvals console. React, TypeScript, Redux Toolkit Query.",
   "engines": {
-    "node": ">=22.22"
+    "node": "^22.22.2 || ^24.15.0 || >=26"
   }
 }
