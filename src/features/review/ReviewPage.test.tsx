@@ -31,12 +31,14 @@ it('sends a claim with a policy problem to finance instead of approving it outri
 })
 
 it('removes the claim from the list before the server has answered', async () => {
-  const { user } = renderApp(`/review/${LUNCH_CLAIM}`, { latencyMs: 300 })
-  await user.click(await screen.findByRole('button', { name: 'Approve' }))
+  const { user, setScenario } = renderApp(`/review/${LUNCH_CLAIM}`)
+  const approve = await screen.findByRole('button', { name: 'Approve' })
+  setScenario('slow') // From here on, every answer takes 2.5 seconds.
+  await user.click(approve)
 
   expect(within(await queue()).queryByText('Team lunch after the release')).not.toBeInTheDocument()
   expect(screen.queryByText(`${LUNCH_CLAIM} approved`)).not.toBeInTheDocument() // no answer yet
-  expect(await screen.findByText(`${LUNCH_CLAIM} approved`)).toBeVisible()
+  expect(await screen.findByText(`${LUNCH_CLAIM} approved`, {}, { timeout: 4_000 })).toBeVisible()
 })
 
 describe('when a decision fails', () => {
@@ -109,6 +111,14 @@ describe('keyboard shortcuts', () => {
     expect(db.findClaim(LUNCH_CLAIM)?.status).toBe('pending_manager')
   })
 
+  it('leaves letters alone in the person list, where A means Ananya', async () => {
+    const { user, db } = renderApp(`/review/${LUNCH_CLAIM}`)
+    await screen.findByRole('button', { name: 'Approve' })
+    screen.getByRole('combobox', { name: 'Viewing as' }).focus()
+    await user.keyboard('a')
+    expect(db.findClaim(LUNCH_CLAIM)?.status).toBe('pending_manager')
+  })
+
   it('can be switched off', async () => {
     const { user, db } = renderApp(`/review/${LUNCH_CLAIM}`)
     await screen.findByRole('button', { name: 'Approve' })
@@ -120,6 +130,20 @@ describe('keyboard shortcuts', () => {
     expect(screen.getByRole('button', { name: 'Approve' })).toBeVisible()
     expect(db.findClaim(LUNCH_CLAIM)?.status).toBe('pending_manager')
   })
+})
+
+it('never carries a half-written rejection over to another claim', async () => {
+  const { user, goBack } = renderApp(`/review/${BERLIN_CLAIM}`)
+  await claimHeading('Testing conference, Berlin')
+  await user.keyboard('j')
+  await claimHeading('Phones for device testing')
+  await user.keyboard('r')
+  await user.type(screen.getByRole('textbox'), 'Too expensive')
+
+  await goBack() // Both claims are cached, so React could reuse the same pane.
+
+  expect(await claimHeading('Testing conference, Berlin')).toBeVisible()
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
 
 it('explains why a claim cannot be decided', async () => {

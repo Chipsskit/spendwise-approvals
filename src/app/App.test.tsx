@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { BERLIN_CLAIM, renderApp } from '@/test/renderApp.tsx'
+import { renderApp } from '@/test/renderApp.tsx'
 
 const personSwitcher = () => screen.findByRole('combobox', { name: 'Viewing as' })
 
@@ -15,10 +15,15 @@ it('starts managers on the overview and employees on their claims', async () => 
 })
 
 it('forgets what the previous person could see', async () => {
-  const { user } = renderApp(`/claims/${BERLIN_CLAIM}`)
-  await screen.findByRole('heading', { name: 'Testing conference, Berlin' })
+  // Both people open the same address, so a cache that is not cleared would show Vikram's list to Ananya.
+  const { user } = renderApp('/claims')
+  expect(await screen.findByRole('link', { name: 'Testing conference, Berlin' })).toBeVisible()
+
   await user.selectOptions(await personSwitcher(), 'u-ananya')
-  await screen.findByText(/in total$/)
+
+  expect(await screen.findByRole('heading', { name: 'My claims' })).toBeVisible()
+  expect(screen.queryByText('Testing conference, Berlin')).not.toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Frontend workshop, Pune' })).toBeVisible()
   expect(screen.queryByText('Testing conference, Berlin')).not.toBeInTheDocument()
 })
 

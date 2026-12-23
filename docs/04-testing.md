@@ -15,7 +15,7 @@ Each kind of test answers a different question. Most of the tests are in the fir
 
 - **Test what a user can notice.** Tests find elements by role and name (`getByRole('button', { name: 'Approve' })`), the way a screen reader does. If that fails, a user probably has a problem too. It caught one here: a button read out as "Removeexpense 2".
 - **Mock the network, not the code.** Component tests render the whole app and make real `fetch` calls to the demo API. No component or hook is replaced by a fake.
-- **Prove that a test can fail.** The test for overlapping decisions first passed against broken code, because the two decisions did not really overlap. It was rewritten until it failed for the right reason.
+- **Prove that a test can fail.** The test for overlapping decisions first passed against broken code, because the two decisions did not really overlap. It was rewritten until it failed for the right reason. Later, ten bugs were planted one at a time: four went unnoticed, one of which would have shown one person's claims to another. Each now has a test.
 - **Stop the clock.** Tests run on 15 December 2026, so "27 days" is the same on every run.
 
 ## Rule tests
@@ -83,7 +83,7 @@ Technical checks are plain Playwright specs and not Gherkin. "No WCAG violations
 
 ## Coverage
 
-95.6% of statements, 88.7% of branches (23 December 2026). Run `npm run test:coverage` for a new report in `coverage/index.html`.
+95.6% of statements, 88.8% of branches (23 December 2026). Run `npm run test:coverage` for a new report in `coverage/index.html`.
 
 Coverage shows what was never run. It does not show that a result was checked. The lowest file is `MonthlyChart.tsx`: the test environment has no layout engine, so Recharts draws nothing there. A Playwright test clicks the real chart instead.
 

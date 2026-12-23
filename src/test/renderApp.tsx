@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { setupServer } from 'msw/node'
 import { Provider } from 'react-redux'
@@ -34,7 +34,6 @@ afterAll(() => server.close())
 interface RenderAppOptions {
   as?: keyof typeof USERS
   scenario?: Scenario
-  latencyMs?: number
 }
 
 /**
@@ -43,12 +42,12 @@ interface RenderAppOptions {
  */
 export function renderApp(
   url: string,
-  { as = 'manager', scenario = 'normal', latencyMs = 0 }: RenderAppOptions = {},
+  { as = 'manager', scenario = 'normal' }: RenderAppOptions = {},
 ) {
   localStorage.setItem('spendwise.user', USERS[as])
   const db = createDb({ count: SEED_COUNT })
   const state = { scenario }
-  server.use(...createHandlers({ db, latencyMs, getScenario: () => state.scenario }))
+  server.use(...createHandlers({ db, getScenario: () => state.scenario }))
 
   const router = createMemoryRouter(routes, { initialEntries: [url] })
   render(
@@ -59,6 +58,7 @@ export function renderApp(
   return {
     db,
     user: userEvent.setup(),
+    goBack: () => act(() => router.navigate(-1)),
     getUrl: () => router.state.location.pathname + router.state.location.search,
     setScenario: (next: Scenario) => {
       state.scenario = next

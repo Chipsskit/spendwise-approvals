@@ -41,7 +41,7 @@ Measured on 23 December 2026 against the production build, on a 2-core Linux con
 
 |                                    | Result                                                                       |
 | ---------------------------------- | ---------------------------------------------------------------------------- |
-| Unit and component tests           | 173 passing, 95.6% statement coverage                                        |
+| Unit and component tests           | 176 passing, 95.6% statement coverage                                        |
 | Playwright tests                   | 50 passing, on desktop and phone sizes in Chromium                           |
 | WCAG 2.2 AA (axe, automated rules) | 0 violations on 5 screens, light and dark, desktop and phone                 |
 | Lighthouse, claims page            | Accessibility 100. Performance 100 on desktop, 88 to 94 on a simulated phone |
