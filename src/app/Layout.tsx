@@ -44,9 +44,9 @@ function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-sheet">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-1 px-4 sm:gap-2 sm:px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2 text-xl font-bold sm:mr-2 md:mr-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2 text-xl font-bold sm:mr-2 lg:mr-6">
           <img src="/favicon.svg" alt="" className="size-7" />
-          <span className="max-sm:sr-only">SpendWise</span>
+          <span className="max-sm:sr-only md:max-lg:sr-only">SpendWise</span>
         </Link>
 
         <nav
@@ -136,7 +136,7 @@ function PersonSwitcher() {
           dispatch(userSwitched(event.target.value))
           void navigate('/')
         }}
-        className="min-h-10 max-w-44 min-w-0 truncate rounded-md border border-rule-strong bg-sheet px-2 font-medium sm:max-w-60"
+        className="min-h-10 max-w-44 min-w-24 truncate rounded-md border border-rule-strong bg-sheet px-2 font-medium sm:max-w-60"
       >
         {users
           .filter((user) => PERSONA_IDS.includes(user.id))

@@ -84,6 +84,8 @@
     background: var(--desk);
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
+    /* Pages with and without a scrollbar keep the same width. */
+    scrollbar-gutter: stable;
   }
 
   body {

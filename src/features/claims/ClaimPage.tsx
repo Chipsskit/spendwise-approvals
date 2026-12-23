@@ -18,7 +18,7 @@ export function ClaimPage() {
   const { data: claim, error, refetch } = useGetClaimQuery(claimId)
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div>
       <PageHeading title={claim ? `${claim.id}, ${claim.title}` : claimId} className="sr-only" />
       <Link to="/claims" className="mb-3 inline-block font-medium underline underline-offset-2">
         All claims

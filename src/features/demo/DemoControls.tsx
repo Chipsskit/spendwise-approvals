@@ -43,7 +43,12 @@ export function DemoControls() {
         onClick={() => setIsOpen(true)}
         className="px-2 sm:px-3"
       >
-        {scenario === 'normal' ? 'Break it' : DESCRIPTIONS[scenario].title}
+        <span>
+          Break it
+          {scenario !== 'normal' && (
+            <span className="max-xl:sr-only">: {DESCRIPTIONS[scenario].title}</span>
+          )}
+        </span>
       </Button>
 
       {isOpen && (
