@@ -17,7 +17,7 @@ interface Fixtures {
   claims: ClaimsPage
   review: ReviewPage
   claimForm: ClaimFormPage
-  /** Fails the test if the browser logged an error or a script crashed. */
+  /** Script crashes, console errors and anything the Content-Security-Policy blocked. */
   consoleErrors: string[]
 }
 
@@ -41,11 +41,20 @@ export const test = base.extend<Fixtures>({
   claims: async ({ page }, use) => use(new ClaimsPage(page)),
   review: async ({ page }, use) => use(new ReviewPage(page)),
   claimForm: async ({ page }, use) => use(new ClaimFormPage(page)),
-  consoleErrors: async ({ page }, use) => use(collectErrors(page)),
+  consoleErrors: async ({ page }, use) => use(await collectErrors(page)),
 })
 
-function collectErrors(page: Page): string[] {
+async function collectErrors(page: Page): Promise<string[]> {
   const errors: string[] = []
+  await page.exposeFunction('reportBlocked', (what: string) =>
+    errors.push(`Blocked by CSP: ${what}`),
+  )
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', ({ violatedDirective, blockedURI }) => {
+      const { reportBlocked } = window as unknown as { reportBlocked: (what: string) => void }
+      reportBlocked(`${violatedDirective} ${blockedURI}`)
+    })
+  })
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())

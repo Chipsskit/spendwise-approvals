@@ -7,10 +7,13 @@ import { cx } from '@/components/ui/cx.ts'
 import { Toaster } from '@/components/ui/Toaster.tsx'
 import { ROLE_LABELS } from '@/domain/labels.ts'
 import { DemoControls } from '@/features/demo/DemoControls.tsx'
+import { DemoNotice } from '@/features/demo/DemoNotice.tsx'
 import { useWorkspace } from '@/features/workspace/workspaceContext.ts'
 import { WorkspaceProvider } from '@/features/workspace/WorkspaceProvider.tsx'
 import { useAppDispatch } from './store.ts'
 import { ThemeToggle } from './ThemeToggle.tsx'
+
+const isDemo = import.meta.env.VITE_API_MODE !== 'live'
 
 export function Layout() {
   const userId = useSelector(selectUserId)
@@ -25,6 +28,7 @@ export function Layout() {
       <Header />
       {/* A new key per person rebuilds the page, so no half-filled form or selection carries over. */}
       <main key={userId} id="main" className="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 md:pb-16">
+        {isDemo && <DemoNotice />}
         <Outlet />
       </main>
       <Toaster />
@@ -63,7 +67,7 @@ function Header() {
 
         <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
           <PersonSwitcher />
-          {import.meta.env.VITE_API_MODE !== 'live' && <DemoControls />}
+          {isDemo && <DemoControls />}
           <ThemeToggle />
           <Link to="/claims/new" className={buttonStyles('primary', 'max-md:hidden')}>
             New claim

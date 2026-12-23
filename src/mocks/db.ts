@@ -28,7 +28,7 @@ import { createSeedClaims } from './seed.ts'
 
 const tree = buildTree(costCentres)
 
-export type ChangeStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+export type ChangeStore = Pick<Storage, 'getItem' | 'setItem'>
 
 export interface ClaimQuery {
   search: string
@@ -60,20 +60,17 @@ export interface DbOptions {
 
 export function createDb({ clock = () => new Date(), count, store }: DbOptions = {}) {
   const today = (): string => toIsoDate(clock())
-  let claims = new Map<string, Claim>()
-  let changedIds = new Set<string>()
+  const claims = new Map(
+    createSeedClaims({ now: clock(), count }).map((claim) => [claim.id, claim]),
+  )
+  const changedIds = new Set<string>()
 
-  function load(): void {
-    claims = new Map(createSeedClaims({ now: clock(), count }).map((claim) => [claim.id, claim]))
-    changedIds = new Set()
-    const saved = claimSchema.array().safeParse(readJson(store?.getItem(CHANGES_KEY)))
-    if (!saved.success) return
-    for (const claim of saved.data) {
-      claims.set(claim.id, claim)
-      changedIds.add(claim.id)
-    }
+  // Changes from an earlier visit go on top of the seeded claims.
+  const saved = claimSchema.array().safeParse(readJson(store?.getItem(CHANGES_KEY)))
+  for (const claim of saved.data ?? []) {
+    claims.set(claim.id, claim)
+    changedIds.add(claim.id)
   }
-  load()
 
   function save(claim: Claim): Claim {
     claims.set(claim.id, claim)
@@ -285,10 +282,6 @@ export function createDb({ clock = () => new Date(), count, store }: DbOptions =
     resubmit,
     act,
     today,
-    reset: () => {
-      store?.removeItem(CHANGES_KEY)
-      load()
-    },
   }
 }
 

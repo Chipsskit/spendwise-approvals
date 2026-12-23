@@ -128,7 +128,6 @@ it('keeps changes after a restart and ignores a damaged save', async () => {
   const store: ChangeStore = {
     getItem: (key) => saved.get(key) ?? null,
     setItem: (key, value) => void saved.set(key, value),
-    removeItem: (key) => void saved.delete(key),
   }
   await createApi(store)('u-vikram', 'POST', `/claims/${LUNCH}/decisions`, approve(1))
   const afterRestart = await createApi(store)('u-vikram', 'GET', `/claims/${LUNCH}`)

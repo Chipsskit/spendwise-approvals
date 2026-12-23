@@ -4,6 +4,7 @@ import type { TooltipContentProps } from 'recharts'
 import { formatMonth } from '@/domain/dates.ts'
 import { formatMoney, formatMoneyShort } from '@/domain/money.ts'
 import type { Overview } from '@/domain/schemas.ts'
+import { getNiceTicks } from './niceTicks.ts'
 
 type Month = Overview['months'][number]
 
@@ -11,6 +12,7 @@ const claimsLink = (month: string): string => `/claims?status=approved&month=${m
 
 export function MonthlyChart({ months }: { months: Month[] }) {
   const navigate = useNavigate()
+  const ticks = getNiceTicks(Math.max(...months.map((month) => month.approvedPaise)))
 
   return (
     <>
@@ -36,7 +38,8 @@ export function MonthlyChart({ months }: { months: Month[] }) {
               tick={{ fill: 'var(--ink-soft)', fontSize: 13 }}
               tickLine={false}
               axisLine={false}
-              tickCount={5}
+              ticks={ticks}
+              domain={[0, ticks.at(-1) ?? 0]}
             />
             <Tooltip
               cursor={{ fill: 'var(--canary-soft)' }}

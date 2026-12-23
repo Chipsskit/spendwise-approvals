@@ -88,3 +88,11 @@ it('switches theme and remembers it', async () => {
   await user.click(screen.getByRole('button', { name: 'Use the light theme' }))
   expect(document.documentElement.dataset.theme).toBe('light')
 })
+
+it('shows the demo notice until it is dismissed', async () => {
+  const { user } = renderApp('/claims')
+  const notice = await screen.findByRole('region', { name: 'About this demo' })
+  await user.click(within(notice).getByRole('button', { name: 'Dismiss' }))
+  expect(notice).not.toBeInTheDocument()
+  expect(localStorage.getItem('spendwise.notice')).toBe('closed')
+})
